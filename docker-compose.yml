@@ -1,0 +1,10 @@
+name: altovergante-vet
+
+services:
+  web:
+    build:
+      context: .
+    container_name: altovergante-vet-web
+    restart: unless-stopped
+    ports:
+      - "3005:80"

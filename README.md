@@ -12,5 +12,3 @@ npm run dev
 Apri `http://127.0.0.1:5177/altovergante-vet/`.
 
 Pagine: Home, La Clinica, Staff, Servizi, Degenza, Prevenzione, Contatti.
-
-Per il modulo prenotazioni, copia `.env.example` in `.env` e inserisci la chiave Web3Forms.

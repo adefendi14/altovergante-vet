@@ -40,7 +40,7 @@ export default function Staff() {
         </div>
         <div className="mt-12 text-center">
           <Link
-            to="/contatti#prenota"
+            to="/contatti"
             className="inline-flex items-center justify-center rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-bordeaux"
           >
             {copy.cta.quote}

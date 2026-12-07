@@ -9,7 +9,6 @@ import {
   SpecialtiesPreview,
   StaffPreview,
   StrengthsSection,
-  TestimonialsSection,
 } from '../components/Sections'
 
 export default function Home() {
@@ -36,9 +35,6 @@ export default function Home() {
       </ScrollReveal>
       <ScrollReveal delay={80}>
         <HoursPreview />
-      </ScrollReveal>
-      <ScrollReveal delay={80}>
-        <TestimonialsSection />
       </ScrollReveal>
       <ScrollReveal delay={80}>
         <CtaBanner />

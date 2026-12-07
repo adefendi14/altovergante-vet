@@ -9,7 +9,7 @@ export const legalPages = {
   privacy: {
     kicker: 'Privacy',
     title: 'Informativa privacy',
-    lead: 'Come trattiamo i dati personali di chi visita il sito o ci scrive dal modulo contatti.',
+    lead: 'Come trattiamo i dati personali di chi visita il sito o ci contatta.',
     sections: [
       {
         heading: 'Premessa',
@@ -46,12 +46,12 @@ export const legalPages = {
         blocks: [
           {
             type: 'p',
-            text: 'Trattiamo solo i dati necessari a far funzionare il sito e a rispondere alle richieste di contatto o prenotazione.',
+            text: 'Trattiamo solo i dati necessari a far funzionare il sito e a gestire i contatti che ci arrivano per telefono, WhatsApp o email.',
           },
           {
             type: 'ul',
             items: [
-              'Dati identificativi e di contatto inseriti nel modulo: nome e cognome, email, telefono, nome e specie dell’animale, motivo della richiesta e messaggio.',
+              'Dati di contatto che ci comunicate spontaneamente (telefono, WhatsApp o email): nome, recapiti e contenuto del messaggio.',
               'Dati di navigazione di tipo tecnico (indirizzo IP, data e ora della richiesta, tipo di browser) eventualmente registrati nei log del fornitore di hosting.',
               'Dati tecnici scambiati con Google Fonts per il caricamento dei caratteri tipografici.',
               'Se scegliete di caricare la mappa nella pagina Contatti, dati di connessione verso Google Maps.',
@@ -69,7 +69,7 @@ export const legalPages = {
           {
             type: 'ul',
             items: [
-              'Rispondere a richieste di informazioni e prenotazione: esecuzione di misure precontrattuali su vostra richiesta (art. 6, par. 1, lett. b GDPR) e consenso espresso tramite checkbox del modulo (art. 6, par. 1, lett. a GDPR).',
+              'Rispondere a richieste di informazioni e prenotazione ricevute per telefono, WhatsApp o email: esecuzione di misure precontrattuali su vostra richiesta (art. 6, par. 1, lett. b GDPR).',
               'Funzionamento, sicurezza e manutenzione del sito: legittimo interesse (art. 6, par. 1, lett. f GDPR).',
             ],
           },
@@ -80,7 +80,7 @@ export const legalPages = {
         blocks: [
           {
             type: 'p',
-            text: 'I campi obbligatori del modulo sono necessari per evadere la richiesta. Senza quelli, e senza il consenso privacy, il messaggio non viene inviato. Il telefono è facoltativo.',
+            text: 'Il conferimento dei dati di contatto è facoltativo: senza di essi non possiamo rispondervi. Non esiste un modulo di raccolta dati sul sito.',
           },
         ],
       },
@@ -89,7 +89,7 @@ export const legalPages = {
         blocks: [
           {
             type: 'p',
-            text: 'I dati sono trattati con strumenti elettronici. Le richieste inviate dal modulo sono conservate per il tempo necessario a dare riscontro, e comunque non oltre 24 mesi dall’ultimo contatto utile, salvo obblighi di legge più lunghi.',
+            text: 'I dati sono trattati con strumenti elettronici. I messaggi di contatto ricevuti sono conservati per il tempo necessario a dare riscontro, e comunque non oltre 24 mesi dall’ultimo contatto utile, salvo obblighi di legge più lunghi.',
           },
         ],
       },
@@ -103,7 +103,6 @@ export const legalPages = {
           {
             type: 'ul',
             items: [
-              'Web3Forms, che riceve il contenuto del modulo per recapitarlo via email al titolare.',
               'Il fornitore di hosting del sito, per la pubblicazione delle pagine e i log tecnici.',
               'Google (font e, solo su vostra azione, mappe).',
             ],
@@ -176,7 +175,6 @@ export const legalPages = {
               'Nessun cookie di prima parte per statistiche o marketing.',
               'Google Fonts: connessione tecnica per i caratteri.',
               'Google Maps: nella pagina Contatti la mappa parte solo se scegliete “Carica mappa Google”.',
-              'Web3Forms: riceve i dati del modulo per recapitarli via email.',
             ],
           },
         ],
@@ -227,7 +225,7 @@ export const legalPages = {
         blocks: [
           {
             type: 'p',
-            text: 'Il sito presenta l’attività dell’clinica veterinaria. I contenuti hanno scopo informativo. Le richieste inviate dal modulo non costituiscono prenotazione confermata finché non ricevete riscontro dallo studio.',
+            text: 'Il sito presenta l’attività della clinica veterinaria. I contenuti hanno scopo informativo. Una prenotazione è confermata solo dopo riscontro dello studio.',
           },
         ],
       },

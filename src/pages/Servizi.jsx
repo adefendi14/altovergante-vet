@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Placeholder from '../components/Placeholder'
 import SectionHeader from '../components/SectionHeader'
 import { copy, services } from '../data'
 
@@ -10,47 +11,51 @@ export default function Servizi() {
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <SectionHeader kicker={content.kicker} title={content.title} lead={content.lead} align="center" />
 
-        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-gold/35 bg-sand/80 px-6 py-5 text-sm leading-relaxed text-ink/75">
-          Siamo disponibili telefonicamente per seguire lo stato clinico dei pazienti e dare consigli
-          sulla gestione fuori orario. Non siamo una struttura con reperibilità H24 né pronto
-          soccorso: in caso di urgenza vi indichiamo la struttura più idonea.
-        </div>
+        <div className="mt-16 space-y-16 md:space-y-20">
+          {services.map((service, index) => {
+            const imageLeft = index % 2 === 0
 
-        <div className="mt-12 space-y-6">
-          {services.map((service) => (
-            <article
-              key={service.id}
-              id={service.id}
-              className={`scroll-mt-28 rounded-2xl border px-7 py-8 md:px-10 md:py-10 ${
-                service.featured ? 'border-gold/40 bg-sand/80' : 'border-ink/8 bg-sand/50'
-              }`}
-            >
-              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                <div className="max-w-3xl">
-                  {service.featured && (
-                    <p className="mb-3 inline-flex rounded-full border border-gold/40 bg-cream px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink/70">
-                      {content.featuredBadge}
-                    </p>
-                  )}
-                  <h2 className="text-3xl font-semibold tracking-tight text-ink">{service.title}</h2>
-                  <p className="mt-4 leading-relaxed text-ink/70">{service.description}</p>
+            return (
+              <article
+                key={service.id}
+                id={service.id}
+                className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
+              >
+                <div className={imageLeft ? 'lg:order-1' : 'lg:order-2'}>
+                  <Placeholder
+                    label={service.title}
+                    src={service.image}
+                    alt={service.title}
+                    ratio="4 / 3"
+                    className="group"
+                  />
                 </div>
-                <Link
-                  to="/contatti#prenota"
-                  className="inline-flex shrink-0 items-center justify-center rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-300 hover:border-gold hover:text-terracotta"
-                >
-                  {copy.cta.quote}
-                </Link>
-              </div>
-              <ul className="mt-6 grid gap-2 sm:grid-cols-3">
-                {service.highlights.map((item) => (
-                  <li key={item} className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/70">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+
+                <div className={imageLeft ? 'lg:order-2' : 'lg:order-1'}>
+                  <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-[2.1rem]">
+                    {service.title}
+                  </h2>
+                  <p className="mt-4 leading-relaxed text-ink/70">{service.description}</p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {service.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-gold/35 bg-sand/70 px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-ink/65"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to="/contatti"
+                    className="mt-7 inline-flex items-center justify-center rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-bordeaux"
+                  >
+                    {copy.cta.quote}
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

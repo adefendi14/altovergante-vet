@@ -1,16 +1,63 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { copy } from '../data'
+import { asset } from '../lib/assets'
 
 export default function Hero() {
   const content = copy.hero
   const sectionRef = useRef(null)
+  const videoRef = useRef(null)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [loaded, setLoaded] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
+  const videoSrc = asset('videos/hero.mp4')
 
   useEffect(() => {
     const timer = requestAnimationFrame(() => setLoaded(true))
     return () => cancelAnimationFrame(timer)
+  }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    video.muted = true
+    video.defaultMuted = true
+    video.playsInline = true
+    video.loop = true
+
+    const markReady = () => setVideoReady(true)
+
+    const tryPlay = async () => {
+      try {
+        await video.play()
+        markReady()
+      } catch {
+        // Retry once the browser allows media after interaction / visibility.
+      }
+    }
+
+    const onCanPlay = () => {
+      markReady()
+      tryPlay()
+    }
+
+    tryPlay()
+    video.addEventListener('loadeddata', onCanPlay)
+    video.addEventListener('canplay', onCanPlay)
+    video.addEventListener('playing', markReady)
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') tryPlay()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    return () => {
+      video.removeEventListener('loadeddata', onCanPlay)
+      video.removeEventListener('canplay', onCanPlay)
+      video.removeEventListener('playing', markReady)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [])
 
   useEffect(() => {
@@ -25,20 +72,39 @@ export default function Hero() {
   }, [])
 
   const contentOpacity = 1 - scrollProgress * 0.85
-  const imageScale = 1 + scrollProgress * 0.08
+  const mediaScale = 1 + scrollProgress * 0.08
 
   return (
     <section ref={sectionRef} className="relative h-[calc(100svh-4.75rem)] min-h-[28rem] overflow-hidden">
       <div
         className="absolute inset-0 will-change-transform"
-        style={{ transform: `scale(${imageScale})` }}
+        style={{ transform: `scale(${mediaScale})` }}
       >
         <div className="absolute inset-0 bg-sand">
+          {/* Poster fallback while the loop loads */}
           <img
             src={content.imageSrc}
-            alt={content.imageAlt}
-            className="h-full w-full object-cover object-[center_55%]"
-            fetchPriority="high"
+            alt=""
+            aria-hidden="true"
+            className={`absolute inset-0 h-full w-full object-cover object-[center_55%] transition-opacity duration-700 ${
+              videoReady ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+          <video
+            ref={videoRef}
+            className={`absolute inset-0 h-full w-full object-cover object-[center_55%] transition-opacity duration-700 ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
+            src={videoSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            controls={false}
+            tabIndex={-1}
+            aria-hidden="true"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/25" />
@@ -90,7 +156,7 @@ export default function Hero() {
               {content.ctaProducts}
             </Link>
             <Link
-              to="/contatti#prenota"
+              to="/contatti"
               className="inline-flex items-center justify-center rounded-full border border-cream/30 bg-cream/10 px-6 py-3 text-sm font-semibold text-cream backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
             >
               {content.ctaQuote}
@@ -104,7 +170,6 @@ export default function Hero() {
         style={{ opacity: 1 - scrollProgress * 2 }}
         aria-hidden="true"
       >
-        <span className="text-[0.65rem] font-medium uppercase tracking-[0.22em]">Scorri</span>
         <svg
           viewBox="0 0 24 24"
           className="h-6 w-6 animate-scroll-nudge text-cream/60"

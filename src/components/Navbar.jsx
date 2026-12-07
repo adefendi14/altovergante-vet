@@ -32,15 +32,15 @@ export default function Navbar() {
           {navLinks.map((link) => {
             if (link.href === '/servizi') {
               return (
-                <div key={link.href} className="group relative">
+                <div key={link.href} className="group relative flex items-center">
                   <Link
                     to={link.href}
-                    className={`inline-flex items-center gap-1 text-[0.82rem] font-medium tracking-wide transition-colors duration-300 ${
+                    className={`text-[0.82rem] font-medium tracking-wide transition-colors duration-300 ${
                       serviziActive ? 'text-terracotta' : 'text-ink/70 hover:text-terracotta'
                     }`}
                   >
                     {link.label}
-                    <span aria-hidden="true" className="text-[0.65rem]">
+                    <span aria-hidden="true" className="ml-0.5 text-[0.65em]">
                       ▾
                     </span>
                   </Link>
@@ -84,7 +84,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <Link
-            to="/contatti#prenota"
+            to="/contatti"
             className="hidden rounded-full bg-terracotta px-5 py-2.5 text-[0.78rem] font-semibold tracking-wide text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-bordeaux lg:inline-flex"
           >
             {copy.cta.quote}
@@ -133,7 +133,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            to="/contatti#prenota"
+            to="/contatti"
             onClick={close}
             className="mt-3 inline-flex items-center justify-center rounded-full bg-terracotta px-5 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:bg-bordeaux"
           >

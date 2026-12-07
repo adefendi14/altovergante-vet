@@ -5,14 +5,14 @@ export const company = {
   legalName: 'Clinica Veterinaria Alto Vergante',
   tagline: 'Clinica veterinaria',
   director: 'Dott. Luca Giometti',
-  address: 'Via Provinciale Alto Vergante 16',
-  city: '28010 Nebbiuno (NO)',
+  address: 'Via Circonvallazione 28',
+  city: '28010 Pisano (NO)',
   phone: '+39 342 170 5983',
   phoneWhatsApp: true,
   email: 'altovergante.vet@gmail.com',
   website: 'www.altovergantevet.it',
   mapEmbed:
-    'https://maps.google.com/maps?q=Via%20Provinciale%20Alto%20Vergante%2016%2C%20Nebbiuno%20NO&z=16&output=embed',
+    'https://maps.google.com/maps?q=Via%20Circonvallazione%2028%2C%2028010%20Pisano%20NO&z=16&output=embed',
 }
 
 export const openingHours = [
@@ -39,8 +39,13 @@ export const specialties = [
   { id: 'laboratorio', name: 'Laboratorio interno' },
   { id: 'chirurgia-molli', name: 'Chirurgia tessuti molli' },
   { id: 'chirurgia-duri', name: 'Chirurgia tessuti duri' },
+  { id: 'laparoscopia', name: 'Laparoscopia' },
+  { id: 'endoscopia', name: 'Endoscopia' },
   { id: 'odontostomatologia', name: 'Odontostomatologia' },
+  { id: 'oncologia', name: 'Oncologia' },
+  { id: 'neurologia', name: 'Neurologia' },
   { id: 'degenza', name: 'Degenza' },
+  { id: 'visite-domicilio', name: 'Visite a domicilio' },
   { id: 'oftalmologia', name: 'Oftalmologia' },
   { id: 'cardiologia', name: 'Cardiologia' },
   { id: 'nutrizione', name: 'Nutrizione' },
@@ -48,41 +53,101 @@ export const specialties = [
 
 export const aboutGallery = [
   {
-    src: asset('images/gallery/sala-visita.jpg'),
-    alt: 'Sala chirurgica con strumentario sterile',
-    caption: 'Chirurgia',
-    description: 'Locali dedicati, sterilizzazione e macchinari di ultima generazione.',
+    src: asset('images/gallery/accoglienza.jpg'),
+    alt: 'Reception e accoglienza della clinica',
+    caption: 'Accoglienza',
+    description: 'Reception moderna con area dedicata all’accoglienza di cani e gatti.',
+  },
+  {
+    src: asset('images/gallery/sala-visita-cani.jpg'),
+    alt: 'Sala visita cani',
+    caption: 'Sala visita cani',
+    description:
+      'Ambiente ampio e luminoso, accesso diretto al giardino, tavolo elettrico per sollevare anche i cani di taglia gigante.',
+  },
+  {
+    src: asset('images/gallery/sala-visita-gatti.jpg'),
+    alt: 'Sala visita gatti',
+    caption: 'Sala visita gatti',
+    description: 'Spazi pensati per i gatti, sereni e separati dall’area cani.',
   },
   {
     src: asset('images/gallery/laboratorio.jpg'),
-    alt: 'Area degenza della clinica',
-    caption: 'Degenza',
-    description: 'Due degenze separate per cani e gatti, con accesso al giardino.',
+    alt: 'Laboratorio interno',
+    caption: 'Laboratorio',
+    description: 'Analisi in sede con strumentazione diagnostica di ultima generazione.',
   },
   {
-    src: asset('images/gallery/interno-2.jpg'),
-    alt: 'Intervento in sala operatoria',
-    caption: 'Sala operatoria',
-    description: 'Attrezzature chirurgiche, anestesiologiche e di monitoraggio.',
+    src: asset('images/gallery/ecografia.jpg'),
+    alt: 'Sala ecografia',
+    caption: 'Sala eco',
+    description: 'Locale dedicato allo svolgimento di ecografia con strumenti innovativi.',
+  },
+  {
+    src: asset('images/services/diagnostica.jpg'),
+    alt: 'Sala di radiologia',
+    caption: 'Radiologia',
+    description: 'Diagnostica per immagini digitale a supporto della clinica.',
+  },
+  {
+    src: asset('images/gallery/pre-chirurgia.jpg'),
+    alt: 'Area pre chirurgia',
+    caption: 'Pre chirurgia',
+    description: 'Preparazione dei pazienti prima degli interventi in sala operatoria.',
+  },
+  {
+    src: asset('images/gallery/sterilizzazione.jpg'),
+    alt: 'Locale sterilizzazione',
+    caption: 'Sterilizzazione',
+    description: 'Locale dedicato alla sterilizzazione dello strumentario.',
+  },
+  {
+    src: asset('images/gallery/sala-chirurgia.jpg'),
+    alt: 'Sala chirurgica',
+    caption: 'Chirurgia',
+    description:
+      'Ampio spazio attrezzato al meglio per gestire anestesia, interventi chirurgici con macchinari di nuova generazione.',
+  },
+  {
+    src: asset('images/gallery/degenza.jpg'),
+    alt: 'Degenza cani',
+    caption: 'Degenza cani',
+    description:
+      'Locale dedicato alla degenza cani. Gabbie su misura studiate per ricoverare al meglio cani di ogni taglia. Grande vasca di lavaggio in acciaio inox. Accesso diretto al giardino.',
+  },
+  {
+    src: asset('images/gallery/degenza-gatti.jpg'),
+    alt: 'Degenza gatti',
+    caption: 'Degenza gatti',
+    description: 'Degenza separata per i gatti, per comfort e tranquillità.',
+  },
+  {
+    src: asset('images/gallery/cucina-degenza.jpg'),
+    alt: 'Punto ristoro con vetrate sulle degenze',
+    caption: 'Punto ristoro',
+    description: 'Area relax per lo staff dotata di vetrate sulle degenze.',
+  },
+  {
+    src: null,
+    alt: 'Parcheggio e giardino della clinica',
+    caption: 'Parcheggio e giardino',
+    description:
+      'Ampio parcheggio fronte clinica. Ampio giardino a misura di amici a 4 zampe.',
   },
 ]
 
 export const companyStats = [
   { label: 'Dal', value: '2013' },
   { label: 'Direzione sanitaria', value: 'Dr. Giometti' },
-  { label: 'Aree cliniche', value: '13+' },
+  { label: 'Aree cliniche', value: '18+' },
 ]
 
 export const strengths = [
   {
     id: 'spazi',
     title: 'Spazi dedicati',
-    description: 'Reception divisa cani/gatti, sale visita sul giardino e locali per ogni funzione.',
-  },
-  {
-    id: 'giardino',
-    title: 'Parcheggio e giardino',
-    description: 'Parcheggio in piano sulla provinciale e ampio giardino per passeggiare e socializzare.',
+    description:
+      'Divisione spazi per cani e gatti dalla reception, passando per le sale da visita fino alla degenza.',
   },
   {
     id: 'tecnologia',
@@ -92,7 +157,14 @@ export const strengths = [
   {
     id: 'famiglia',
     title: 'Rapporto di famiglia',
-    description: 'Professionalità unita a un’accoglienza calda: trattiamo i vostri animali come se fossero i nostri.',
+    description:
+      'Professionalità unita a un’accoglienza calda: trattiamo i vostri animali come se fossero i nostri.',
+  },
+  {
+    id: 'giardino',
+    title: 'Parcheggio e giardino',
+    description:
+      'Ampio parcheggio fronte clinica. Ampio giardino a misura di amici a 4 zampe.',
   },
 ]
 
@@ -100,7 +172,7 @@ export const clinicSpaces = [
   {
     title: 'Accoglienza',
     description:
-      'Reception moderna divisa in zona cani e zona gatti, con parcheggio in piano direttamente sulla strada provinciale.',
+      'Reception moderna divisa in zona cani e zona gatti, con ampio parcheggio fronte clinica.',
   },
   {
     title: 'Sale visita',
@@ -115,7 +187,7 @@ export const clinicSpaces = [
   {
     title: 'Degenza e servizi',
     description:
-      'Degenze separate per cani e gatti, spogliatoio, locale ristoro, magazzini e ufficio.',
+      'Degenze separate per cani e gatti, spogliatoio, punto ristoro, magazzini e ufficio.',
   },
 ]
 
@@ -124,44 +196,33 @@ export const services = [
     id: 'medicina-interna',
     title: 'Medicina interna',
     description:
-      'Visite di medicina interna per la diagnosi e la gestione delle patologie mediche, con un approccio attento e tempi dedicati al proprietario.',
-    highlights: ['Visite su appuntamento', 'Follow-up clinico', 'Consulenza telefonica'],
-    featured: true,
-  },
-  {
-    id: 'comportamento',
-    title: 'Medicina comportamentale',
-    description:
-      'Specialisti in comportamento animale per supportare cuccioli, adulti e situazioni di disagio, con attenzione alla relazione e alla socializzazione.',
-    highlights: ['Comportamento', 'Cuccioli', 'Supporto al proprietario'],
+      'Visite di medicina interna per la diagnosi e la gestione delle patologie mediche, con un approccio attento e il giusto tempo dedicato al caso clinico.',
+    highlights: ['Visite su appuntamento', 'Follow-up clinico', 'Tempo dedicato al caso'],
+    image: asset('images/services/medicina-interna.jpg'),
   },
   {
     id: 'diagnostica',
     title: 'Diagnostica per immagini',
     description:
-      'Radiologia, ecografia ed ecocardiografia per approfondimenti diagnostici rapidi e mirati, in collaborazione con specialisti interni.',
-    highlights: ['Radiologia', 'Ecografia', 'Ecocardiografia'],
+      'Radiologia, ecografia, ecocardiografia e video-endoscopia per approfondimenti diagnostici rapidi e mirati, in collaborazione con specialisti interni.',
+    highlights: ['Radiologia', 'Ecografia', 'Ecocardiografia', 'Video-endoscopia'],
+    image: asset('images/services/diagnostica.jpg'),
   },
   {
     id: 'laboratorio',
     title: 'Laboratorio',
     description:
-      'Laboratorio interno con intelligenza artificiale per analisi ematiche, urine, feci e citologia. Laboratorio esterno con corriere notturno per campioni urgenti fino alle ore 20.',
-    highlights: ['Analisi in sede', 'IA diagnostica', 'Corriere fino alle 20'],
+      'Macchinari nuovi di ultima generazione per analisi ematiche complete, urine, feci, citologia, microscopio ad IA.',
+    highlights: ['Risultati immediati', 'Collaborazione con i migliori laboratori esterni', 'IA diagnostica'],
+    image: asset('images/services/laboratorio.jpg'),
   },
   {
     id: 'chirurgia',
     title: 'Chirurgia',
     description:
-      'Chirurgia dei tessuti molli e dei tessuti duri, con locali dedicati a pre-chirurgia, sterilizzazione e sala operatoria.',
-    highlights: ['Tessuti molli', 'Tessuti duri', 'Preparazione pre-chirurgica'],
-  },
-  {
-    id: 'odontostomatologia',
-    title: 'Odontostomatologia',
-    description:
-      'Cure odontoiatriche e stomatologiche per igiene orale, prevenzione e interventi dedicati alla salute della bocca.',
-    highlights: ['Igiene orale', 'Prevenzione', 'Interventi specialistici'],
+      'Locali chirurgici ampi e strutturati per garantire la massima sterilità durante le procedure con ventilazione meccanica controllata e strumenti innovativi.',
+    highlights: ['Tessuti molli', 'Tessuti duri', 'Laparoscopia'],
+    image: asset('images/services/chirurgia.jpg'),
   },
   {
     id: 'degenza',
@@ -169,6 +230,23 @@ export const services = [
     description:
       'Due degenze separate per cani e gatti, con day hospital e possibilità di assistenza notturna per chirurgie complesse o urgenti.',
     highlights: ['Cani e gatti', 'Day hospital', 'Accesso al giardino'],
+    image: asset('images/services/degenza.jpg'),
+  },
+  {
+    id: 'odontostomatologia',
+    title: 'Odontostomatologia',
+    description:
+      'Cure odontoiatriche e stomatologiche per igiene orale, prevenzione e interventi dedicati alla salute della bocca.',
+    highlights: ['Igiene orale', 'Prevenzione', 'Interventi specialistici'],
+    image: asset('images/services/odontostomatologia.jpg'),
+  },
+  {
+    id: 'comportamento',
+    title: 'Medicina comportamentale',
+    description:
+      'Specialisti in comportamento animale per supportare cuccioli, adulti e situazioni di disagio, con attenzione alla relazione e alla socializzazione.',
+    highlights: ['Comportamento', 'Cuccioli', 'Supporto al proprietario'],
+    image: asset('images/services/comportamento.jpg'),
   },
   {
     id: 'rete',
@@ -176,6 +254,7 @@ export const services = [
     description:
       'Stretta collaborazione con educatori cinofili, pensioni e asili per animali, toelettature e dog/cat sitter selezionati negli anni.',
     highlights: ['Educatori', 'Pensioni e asili', 'Dog/cat sitter'],
+    image: asset('images/services/rete.jpg'),
   },
 ]
 
@@ -281,7 +360,7 @@ export const staff = [
     id: 'kiwi',
     name: 'Kiwi',
     role: 'Assistente a 4 zampe',
-    image: null,
+    image: asset('images/staff/kiwi.jpg'),
     areas: ['Socializzazione', 'Accoglienza cuccioli'],
   },
 ]
@@ -377,49 +456,25 @@ export const companyValues = [
   },
 ]
 
-export const testimonials = [
-  {
-    id: 'crescita',
-    name: 'Dalla passione alla clinica',
-    company: 'Clinica Alto Vergante',
-    quote:
-      'Nel 2013 ho aperto da solo un piccolo ambulatorio a Nebbiuno. Oggi siamo una clinica organizzata per ospitare e curare al meglio i nostri amici a 4 zampe.',
-  },
-  {
-    id: 'fiducia',
-    name: 'Un ringraziamento',
-    company: 'Dr. Luca Giometti',
-    quote:
-      'Ringrazio tutti della fiducia data a me e al mio staff per questi 13 anni di lavoro. Abbiamo vissuto insieme le emozioni più belle e anche le più difficili.',
-  },
-  {
-    id: 'cura',
-    name: 'Come fossero i nostri',
-    company: 'Clinica Alto Vergante',
-    quote:
-      'Tutti noi dello staff abbiamo amici a 4 zampe: è per questo che tratteremo i vostri animali come se fossero i nostri.',
-  },
-]
 
 export const copy = {
   hero: {
-    kicker: 'Nebbiuno · Clinica veterinaria',
-    title: 'Cura veterinaria in uno spazio pensato per i vostri animali',
-    lead: 'Dopo 13 anni di ambulatorio, oggi siamo una clinica con locali dedicati, giardino, diagnostica aggiornata e un rapporto di famiglia con chi ci sceglie.',
+    kicker: 'Pisano · Clinica veterinaria',
+    title: 'Cura veterinaria completa, a misura di cane e gatto',
+    lead: 'Medicina interna, diagnostica, chirurgia e degenza in una struttura moderna a Pisano, sull’Alto Vergante.',
     ctaProducts: 'Scopri i servizi',
     ctaQuote: 'Prenota una visita',
-    imageAlt: 'Sala d’attesa della Clinica Veterinaria Alto Vergante a Nebbiuno',
+    imageAlt: 'Sala d’attesa della Clinica Veterinaria Alto Vergante a Pisano',
     imageSrc: asset('images/hero.jpg'),
   },
   about: {
     kicker: 'La Clinica',
-    title: 'Dall’ambulatorio alla clinica, con la stessa passione',
-    p1: 'La Clinica nasce per accogliere al meglio i nostri amici a 4 zampe. Dopo 13 anni di ambulatorio il numero di persone che ci ha affidato le cure dei loro animali è cresciuto: servivano spazi più ampi e locali dedicati a ogni funzione.',
-    p2Before: 'La struttura è stata realizzata dall’esperienza personale unita alla professionalità di un architetto specializzato in cliniche veterinarie. Il concetto chiave è l’',
-    p2Strong: 'armonia',
-    p2After:
-      ': dal giardino che circonda la clinica ai colori verde salvia per i gatti e sabbia per i cani.',
-    p3: 'Direzione sanitaria del Dott. Luca Giometti. Professionalità e rapporto di famiglia, con macchinari di ultima generazione e due ventilazioni meccaniche controllate per il ricambio dell’aria.',
+    title: 'Un po’ di storia',
+    paragraphs: [
+      'Il mio percorso a Nebbiuno è iniziato nel 2013, quando a 27 anni ho aperto un piccolo ambulatorio. Con tanta passione e disponibilità, nel tempo, l’ambulatorio è cresciuto con nuovi medici veterinari e collaboratori e lo staff si è ulteriormente ampliato con assistenti e tecnici veterinari. Anche le attrezzature sono cambiate e aumentate, per poter essere sempre all’avanguardia.',
+      'Nel tempo sempre più persone si sono affidate a noi per le cure dei propri animali, e per questo motivo, ho scelto di creare un ambiente spazioso e organizzato per poter dare ai nostri pazienti la miglior esperienza possibile; sappiamo infatti che per l’animale la visita veterinaria è un evento delicato e stressante e desideriamo accompagnarli in questo momento cercando di dargli lo spazio e il tempo di cui hanno bisogno.',
+      'Ovviamente tutto questo è stato possibile grazie alle persone che hanno riposto la propria fiducia in noi: a loro va il nostro più sentito ringraziamento.',
+    ],
     statsNote: '',
     imageAlt: 'Sala visita della Clinica Veterinaria Alto Vergante',
     imageSrc: asset('images/clinic.jpg'),
@@ -431,14 +486,13 @@ export const copy = {
   specialties: {
     kicker: 'Aree cliniche',
     title: 'Dalla visita di base alle specializzazioni',
-    lead: 'Medicina interna, comportamento, diagnostica, chirurgia, degenza e prevenzione.',
+    lead: 'Medicina interna, chirurgia, diagnostica, oncologia, neurologia, visite a domicilio e prevenzione.',
     viewAll: 'Vedi tutti i servizi',
   },
   services: {
-    kicker: 'Servizi e specializzazioni',
-    title: 'Dalla visita alla degenza',
+    kicker: 'Servizi',
+    title: 'Servizi e specializzazioni',
     lead: 'Medicina interna, comportamento, diagnostica, laboratorio, chirurgia, odontostomatologia e rete di collaborazioni.',
-    featuredBadge: 'Prioritario',
     viewAll: 'Tutti i servizi',
   },
   staff: {
@@ -455,10 +509,6 @@ export const copy = {
     kicker: 'Approccio',
     title: 'Come lavoriamo',
   },
-  testimonials: {
-    kicker: 'La nostra storia',
-    title: 'Tredici anni al vostro fianco',
-  },
   prevention: {
     kicker: 'Prevenzione',
     title: 'Percorsi di prevenzione',
@@ -473,61 +523,32 @@ export const copy = {
   },
   hours: {
     kicker: 'Orari',
-    title: 'Quando siamo aperti',
-    note: 'Prenotazioni telefoniche e via WhatsApp. Non siamo pronto soccorso né struttura H24: in caso di urgenza vi indichiamo la struttura più idonea.',
+    title: 'Orari',
+    note: '',
   },
   cta: {
     title: 'Serve una visita o un parere?',
     lead: 'Chiamate o scrivete su WhatsApp: vi aiutiamo a fissare un appuntamento o a capire come procedere.',
     mail: 'Scrivi una email',
-    form: 'Apri il modulo',
     quote: 'Prenota una visita',
   },
   contact: {
     kicker: 'Contatti',
-    title: 'Prenotate una visita',
-    lead: 'Compilate il modulo, chiamate o scrivete su WhatsApp. Referente: Dott. Luca Giometti.',
-    name: 'Nome e cognome',
-    namePlaceholder: 'Es. Maria Rossi',
-    pet: 'Nome dell’animale',
-    petPlaceholder: 'Es. Luna',
-    email: 'Email',
-    emailPlaceholder: 'nome@email.it',
-    phone: 'Telefono',
-    phonePlaceholder: '+39 ...',
-    species: 'Specie',
-    speciesPlaceholder: 'Seleziona',
-    product: 'Motivo della richiesta',
-    productPlaceholder: 'Seleziona',
-    message: 'Messaggio',
-    messagePlaceholder: 'Descrivete sintomi, urgenza e disponibilità di orario...',
-    submit: 'Invia richiesta',
-    sending: 'Invio in corso…',
-    sentTitle: 'Richiesta inviata',
-    sentBody: (name) =>
-      `Grazie ${name}. Abbiamo registrato la vostra richiesta: vi contatteremo a breve all’indirizzo o al numero indicati.`,
-    sendAnother: 'Invia un’altra richiesta',
-    errorBody:
-      'Non siamo riusciti a inviare la richiesta. Riprovate tra qualche minuto o chiamateci direttamente.',
-    missingKey:
-      'Il modulo non è ancora configurato. Contattateci direttamente via email, telefono o WhatsApp.',
+    title: 'Come raggiungerci',
+    lead: 'Chiamate, scrivete su WhatsApp o via email. Referente: Dott. Luca Giometti.',
     address: 'Sede',
     phones: 'Cellulare / WhatsApp',
     urgencyTitle: 'Urgenze',
     urgencyText:
       'Siamo disponibili telefonicamente per seguire i pazienti in cura e indicare la struttura più idonea in caso di urgenza. Non siamo una struttura con reperibilità H24 né pronto soccorso.',
-    mapTitle: 'Clinica Veterinaria Alto Vergante — Via Provinciale Alto Vergante 16, Nebbiuno',
+    mapTitle: 'Clinica Veterinaria Alto Vergante — Via Circonvallazione 28, Pisano',
     mapLoad: 'Carica mappa Google',
     mapPrivacy:
       'La mappa è un servizio di Google: viene caricata solo dopo questo clic, per non installare cookie di terze parti in automatico.',
-    privacyConsentBefore: 'Ho letto l’',
-    privacyConsentLink: 'informativa privacy',
-    privacyConsentAfter: ' e acconsento al trattamento dei dati per ricevere riscontro alla richiesta.',
-    privacyRequired: 'Per inviare la richiesta è necessario accettare l’informativa privacy.',
   },
   footer: {
     blurb:
-      'Clinica veterinaria a Nebbiuno, sull’Alto Vergante. Visite, diagnostica, chirurgia, degenza e percorsi di prevenzione.',
+      'Clinica veterinaria a Pisano, sull’Alto Vergante. Visite, diagnostica, chirurgia, degenza e percorsi di prevenzione.',
     legal: 'Informazioni',
     privacy: 'Privacy',
     cookie: 'Cookie policy',
@@ -541,19 +562,4 @@ export const legalLinks = [
   { href: '/privacy', label: copy.footer.privacy },
   { href: '/cookie', label: copy.footer.cookie },
   { href: '/note-legali', label: copy.footer.legalNotice },
-]
-
-export const speciesOptions = ['Cane', 'Gatto', 'Coniglio / esotico', 'Altro']
-
-export const quoteProductOptions = [
-  'Visita generale',
-  'Vaccinazione / prevenzione',
-  'Medicina comportamentale',
-  'Chirurgia',
-  'Ortopedia',
-  'Odontostomatologia',
-  'Radiologia / ecografia',
-  'Cardiologia',
-  'Nutrizione',
-  'Altro',
 ]

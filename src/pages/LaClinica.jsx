@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import GalleryLightbox from '../components/GalleryLightbox'
 import Placeholder from '../components/Placeholder'
 import SectionHeader from '../components/SectionHeader'
 import {
@@ -11,6 +13,31 @@ import {
 
 export default function LaClinica() {
   const content = copy.about
+  const [lightboxIndex, setLightboxIndex] = useState(null)
+
+  const closeLightbox = () => setLightboxIndex(null)
+  const showPrev = () => {
+    setLightboxIndex((current) => {
+      if (current == null) return current
+      let next = current
+      for (let step = 0; step < aboutGallery.length; step += 1) {
+        next = (next - 1 + aboutGallery.length) % aboutGallery.length
+        if (aboutGallery[next].src) return next
+      }
+      return current
+    })
+  }
+  const showNext = () => {
+    setLightboxIndex((current) => {
+      if (current == null) return current
+      let next = current
+      for (let step = 0; step < aboutGallery.length; step += 1) {
+        next = (next + 1) % aboutGallery.length
+        if (aboutGallery[next].src) return next
+      }
+      return current
+    })
+  }
 
   return (
     <>
@@ -30,13 +57,14 @@ export default function LaClinica() {
             className="group"
           />
           <div>
-            <p className="text-[1.05rem] leading-relaxed text-ink/75">{content.p1}</p>
-            <p className="mt-4 leading-relaxed text-ink/70">
-              {content.p2Before}
-              <strong className="font-semibold text-ink">{content.p2Strong}</strong>
-              {content.p2After}
-            </p>
-            <p className="mt-4 leading-relaxed text-ink/70">{content.p3}</p>
+            {content.paragraphs.map((paragraph, index) => (
+              <p
+                key={paragraph.slice(0, 24)}
+                className={`leading-relaxed ${index === 0 ? 'text-[1.05rem] text-ink/75' : 'mt-4 text-ink/70'}`}
+              >
+                {paragraph}
+              </p>
+            ))}
             <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-8">
               {companyStats.map((stat) => (
                 <div key={stat.label}>
@@ -51,15 +79,26 @@ export default function LaClinica() {
         </div>
 
         <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-12 md:grid-cols-3 md:px-8 md:pb-20">
-          {aboutGallery.map((photo) => (
-            <figure key={photo.src}>
-              <Placeholder
-                label={photo.alt}
-                src={photo.src}
-                alt={photo.alt}
-                ratio="4 / 3"
-                className="group"
-              />
+          {aboutGallery.map((photo, index) => (
+            <figure key={photo.caption}>
+              {photo.src ? (
+                <button
+                  type="button"
+                  className="block w-full cursor-zoom-in text-left"
+                  onClick={() => setLightboxIndex(index)}
+                  aria-label={`Apri galleria: ${photo.caption}`}
+                >
+                  <Placeholder
+                    label={photo.alt}
+                    src={photo.src}
+                    alt={photo.alt}
+                    ratio="4 / 3"
+                    className="group"
+                  />
+                </button>
+              ) : (
+                <Placeholder label={photo.alt} src={photo.src} alt={photo.alt} ratio="4 / 3" />
+              )}
               <figcaption className="mt-3">
                 <p className="text-sm font-semibold text-ink">{photo.caption}</p>
                 <p className="mt-1 text-sm leading-relaxed text-ink/60">{photo.description}</p>
@@ -100,7 +139,7 @@ export default function LaClinica() {
           </div>
           <div className="mt-12 flex flex-wrap gap-3">
             <Link
-              to="/contatti#prenota"
+              to="/contatti"
               className="inline-flex items-center justify-center rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-bordeaux"
             >
               {copy.cta.quote}
@@ -114,6 +153,14 @@ export default function LaClinica() {
           </div>
         </div>
       </section>
+
+      <GalleryLightbox
+        items={aboutGallery}
+        index={lightboxIndex}
+        onClose={closeLightbox}
+        onPrev={showPrev}
+        onNext={showNext}
+      />
     </>
   )
 }

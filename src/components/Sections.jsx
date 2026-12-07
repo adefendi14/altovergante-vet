@@ -9,7 +9,6 @@ import {
   specialties,
   staff,
   strengths,
-  testimonials,
 } from '../data'
 import Placeholder from './Placeholder'
 import SectionHeader from './SectionHeader'
@@ -30,12 +29,11 @@ export function AboutPreview() {
         />
         <div>
           <SectionHeader kicker={content.kicker} title={content.title} />
-          <p className="mt-6 leading-relaxed text-ink/70">{about.p1}</p>
-          <p className="mt-4 leading-relaxed text-ink/70">
-            {about.p2Before}
-            <strong className="font-semibold text-ink">{about.p2Strong}</strong>
-            {about.p2After}
-          </p>
+          {about.paragraphs.slice(0, 2).map((paragraph) => (
+            <p key={paragraph.slice(0, 24)} className="mt-4 leading-relaxed text-ink/70 first:mt-6">
+              {paragraph}
+            </p>
+          ))}
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-8">
             {companyStats.map((stat) => (
               <div key={stat.label}>
@@ -98,19 +96,7 @@ export function ServicesPreview() {
         <SectionHeader kicker={content.kicker} title={content.title} lead={content.lead} align="center" />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {services.slice(0, 4).map((service) => (
-            <article
-              key={service.id}
-              className={`rounded-2xl border px-7 py-8 ${
-                service.featured
-                  ? 'border-gold/40 bg-cream shadow-[0_18px_36px_-24px_rgba(30,111,154,0.22)]'
-                  : 'border-ink/8 bg-cream'
-              }`}
-            >
-              {service.featured && (
-                <p className="mb-3 inline-flex rounded-full border border-gold/40 bg-sand px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink/70">
-                  {content.featuredBadge}
-                </p>
-              )}
+            <article key={service.id} className="rounded-2xl border border-ink/8 bg-cream px-7 py-8">
               <h3 className="text-2xl font-semibold text-ink">{service.title}</h3>
               <p className="mt-3 line-clamp-4 leading-relaxed text-ink/70">{service.description}</p>
               <ul className="mt-5 space-y-1.5 text-sm text-ink/65">
@@ -230,9 +216,12 @@ export function HoursPreview() {
 
   return (
     <section className="bg-cream">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-2">
-        <SectionHeader kicker={content.kicker} title={content.title} lead={content.note} />
-        <dl className="space-y-4">
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-gold">
+          {content.kicker}
+        </p>
+        <div className="mt-3 h-px w-10 bg-gold/70" />
+        <dl className="mt-10 grid gap-4 md:grid-cols-2">
           {openingHours.map((slot) => (
             <div key={slot.days} className="rounded-2xl border border-ink/8 bg-sand px-6 py-5">
               <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink/45">
@@ -241,39 +230,15 @@ export function HoursPreview() {
               <dd className="mt-2 text-xl font-semibold text-ink">{slot.hours}</dd>
             </div>
           ))}
-          <p className="px-1 text-sm text-ink/60">
-            {company.address}, {company.city}
-          </p>
         </dl>
+        <p className="mt-6 text-sm text-ink/60">
+          {company.address}, {company.city}
+        </p>
       </div>
     </section>
   )
 }
 
-export function TestimonialsSection() {
-  const content = copy.testimonials
-
-  return (
-    <section className="bg-sand/70">
-      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <SectionHeader kicker={content.kicker} title={content.title} align="center" />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {testimonials.map((item) => (
-            <blockquote key={item.id} className="flex flex-col rounded-2xl bg-cream px-7 py-8">
-              <p className="flex-1 text-xl font-medium leading-relaxed text-ink">“{item.quote}”</p>
-              <footer className="mt-8 border-t border-ink/10 pt-4">
-                <cite className="not-italic">
-                  <span className="block text-sm font-semibold text-ink">{item.name}</span>
-                  <span className="mt-0.5 block text-xs tracking-wide text-ink/50">{item.company}</span>
-                </cite>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 
 export function CtaBanner() {
   const content = copy.cta
@@ -302,12 +267,6 @@ export function CtaBanner() {
           >
             WhatsApp
           </a>
-          <Link
-            to="/contatti#prenota"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink"
-          >
-            {content.form}
-          </Link>
         </div>
       </div>
     </section>

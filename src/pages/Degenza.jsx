@@ -4,6 +4,21 @@ import SectionHeader from '../components/SectionHeader'
 import { asset } from '../lib/assets'
 import { copy, degenzaPoints } from '../data'
 
+const degenzaAreas = [
+  {
+    title: 'Degenza cani',
+    description: 'Spazio dedicato ai cani, con box e accesso diretto al giardino.',
+    src: asset('images/gallery/degenza.jpg'),
+    alt: 'Degenza cani della clinica',
+  },
+  {
+    title: 'Degenza gatti',
+    description: 'Area separata per i gatti, pensata per comfort e tranquillità.',
+    src: asset('images/gallery/degenza-gatti.jpg'),
+    alt: 'Degenza gatti della clinica',
+  },
+]
+
 export default function Degenza() {
   const content = copy.degenza
 
@@ -16,15 +31,26 @@ export default function Degenza() {
       </section>
 
       <section className="bg-sand/70">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:px-8 md:py-20 lg:grid-cols-2 lg:gap-16">
-          <Placeholder
-            label="Area degenza"
-            src={asset('images/gallery/laboratorio.jpg')}
-            alt="Area degenza della clinica"
-            ratio="4 / 3"
-            className="group"
-          />
-          <div>
+        <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-20">
+          <div className="grid gap-8 md:grid-cols-2">
+            {degenzaAreas.map((area) => (
+              <figure key={area.title}>
+                <Placeholder
+                  label={area.alt}
+                  src={area.src}
+                  alt={area.alt}
+                  ratio="4 / 3"
+                  className="group"
+                />
+                <figcaption className="mt-3">
+                  <p className="text-sm font-semibold text-ink">{area.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink/60">{area.description}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-12 max-w-3xl">
             <p className="text-[1.05rem] leading-relaxed text-ink/75">
               Nella clinica abbiamo due degenze, una per cani e una per gatti. In entrambe c’è una
               vasca in acciaio inox dove possiamo lavare comodamente i nostri amici in caso di
@@ -61,7 +87,7 @@ export default function Degenza() {
           </div>
           <div className="mt-12 text-center">
             <Link
-              to="/contatti#prenota"
+              to="/contatti"
               className="inline-flex items-center justify-center rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-bordeaux"
             >
               {copy.cta.quote}

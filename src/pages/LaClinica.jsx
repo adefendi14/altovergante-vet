@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import GalleryLightbox from '../components/GalleryLightbox'
 import Placeholder from '../components/Placeholder'
 import SectionHeader from '../components/SectionHeader'
+import WallpaperSection from '../components/WallpaperSection'
 import {
   aboutGallery,
   clinicSpaces,
@@ -41,11 +42,11 @@ export default function LaClinica() {
 
   return (
     <>
-      <section className="bg-cream">
+      <WallpaperSection>
         <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
           <SectionHeader kicker={content.kicker} title={content.title} />
         </div>
-      </section>
+      </WallpaperSection>
 
       <section className="bg-sand/70">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:px-8 md:py-20 lg:grid-cols-2 lg:gap-16">

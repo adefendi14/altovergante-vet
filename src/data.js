@@ -84,7 +84,7 @@ export const aboutGallery = [
     description: 'Locale dedicato allo svolgimento di ecografia con strumenti innovativi.',
   },
   {
-    src: asset('images/services/diagnostica.jpg'),
+    src: asset('images/gallery/radiologia.jpg'),
     alt: 'Sala di radiologia',
     caption: 'Radiologia',
     description: 'Diagnostica per immagini digitale a supporto della clinica.',
@@ -110,16 +110,23 @@ export const aboutGallery = [
   },
   {
     src: asset('images/gallery/degenza.jpg'),
-    alt: 'Degenza cani',
+    alt: 'Gabbie degenza cani',
     caption: 'Degenza cani',
     description:
-      'Locale dedicato alla degenza cani. Gabbie su misura studiate per ricoverare al meglio cani di ogni taglia. Grande vasca di lavaggio in acciaio inox. Accesso diretto al giardino.',
+      'Locale dedicato alla degenza cani. Gabbie su misura studiate per ricoverare al meglio cani di ogni taglia. Accesso diretto al giardino.',
   },
   {
     src: asset('images/gallery/degenza-gatti.jpg'),
-    alt: 'Degenza gatti',
+    alt: 'Gabbie degenza gatti',
     caption: 'Degenza gatti',
-    description: 'Degenza separata per i gatti, per comfort e tranquillità.',
+    description: 'Degenza separata per i gatti, con gabbie dedicate per comfort e tranquillità.',
+  },
+  {
+    src: asset('images/gallery/vasca-degenza.jpg'),
+    alt: 'Vasca di lavaggio in acciaio inox',
+    caption: 'Vasca di lavaggio',
+    description:
+      'In entrambe le degenze è presente una vasca inox per lavaggi medicati e per mantenere i pazienti puliti durante il ricovero.',
   },
   {
     src: asset('images/gallery/cucina-degenza.jpg'),
@@ -128,7 +135,7 @@ export const aboutGallery = [
     description: 'Area relax per lo staff dotata di vetrate sulle degenze.',
   },
   {
-    src: null,
+    src: asset('images/gallery/ingresso.jpg'),
     alt: 'Parcheggio e giardino della clinica',
     caption: 'Parcheggio e giardino',
     description:
@@ -225,12 +232,30 @@ export const services = [
     image: asset('images/services/chirurgia.jpg'),
   },
   {
-    id: 'degenza',
-    title: 'Degenza',
+    id: 'degenza-cani',
+    title: 'Degenza cani',
     description:
-      'Due degenze separate per cani e gatti, con day hospital e possibilità di assistenza notturna per chirurgie complesse o urgenti.',
-    highlights: ['Cani e gatti', 'Day hospital', 'Accesso al giardino'],
-    image: asset('images/services/degenza.jpg'),
+      'Locale dedicato alla degenza cani, con gabbie su misura per ogni taglia, vasca di lavaggio in acciaio inox e accesso diretto al giardino. Day hospital e assistenza dedicata quando serve.',
+    highlights: ['Gabbie su misura', 'Vasca inox', 'Accesso al giardino', 'Day hospital'],
+    image: asset('images/services/degenza-cani/01-gabbie.jpg'),
+    images: [
+      asset('images/services/degenza-cani/01-gabbie.jpg'),
+      asset('images/services/degenza-cani/02-vasca.jpg'),
+      asset('images/services/degenza-cani/03-ingresso.jpg'),
+    ],
+  },
+  {
+    id: 'degenza-gatti',
+    title: 'Degenza gatti',
+    description:
+      'Degenza separata per i gatti, con gabbie dedicate e vasca inox per lavaggi medicati, pensata per comfort, igiene e un ambiente più sereno.',
+    highlights: ['Area separata', 'Gabbie dedicate', 'Vasca inox', 'Day hospital'],
+    image: asset('images/services/degenza-gatti/01-gabbie.jpg'),
+    images: [
+      asset('images/services/degenza-gatti/01-gabbie.jpg'),
+      asset('images/services/degenza-gatti/02-vasca.jpg'),
+      asset('images/services/degenza-gatti/03-ingresso.jpg'),
+    ],
   },
   {
     id: 'odontostomatologia',
@@ -255,6 +280,7 @@ export const services = [
       'Stretta collaborazione con educatori cinofili, pensioni e asili per animali, toelettature e dog/cat sitter selezionati negli anni.',
     highlights: ['Educatori', 'Pensioni e asili', 'Dog/cat sitter'],
     image: asset('images/services/rete.jpg'),
+    imageRatio: '16 / 9',
   },
 ]
 
@@ -372,6 +398,7 @@ export const preventionPaths = [
     description:
       'La prima visita è il momento per costruire insieme il percorso: vaccinazioni secondo le linee guida WSAVA, profilassi antiparassitaria e consigli su educatori, asili, pensioni, toelettature e dog/cat sitter.',
     highlights: ['Prima visita', 'Vaccini WSAVA', 'Rete di collaborazioni'],
+    image: asset('images/prevention/cucciolo.jpg'),
   },
   {
     id: 'adulto',
@@ -379,6 +406,7 @@ export const preventionPaths = [
     description:
       'Controlli periodici e percorsi di prevenzione costruiti sullo stile di vita del vostro animale, con spiegazioni semplici e tutto il tempo necessario.',
     highlights: ['Controlli periodici', 'Su misura', 'Educazione al proprietario'],
+    image: asset('images/prevention/adulto.jpg'),
   },
   {
     id: 'senior',
@@ -386,6 +414,7 @@ export const preventionPaths = [
     description:
       'In età geriatrica restiamo al vostro fianco con percorsi di prevenzione ed esami mirati, per accompagnarvi nelle fasi più delicate della vita insieme.',
     highlights: ['Check-up senior', 'Esami mirati', 'Accompagnamento'],
+    image: asset('images/prevention/senior.jpg'),
   },
   {
     id: 'parassiti',
@@ -393,6 +422,7 @@ export const preventionPaths = [
     description:
       'Percorsi contro parassiti esterni (pulci e zecche) e interni (vermi, coccidi e giardia), definiti insieme a voi in base alle abitudini quotidiane.',
     highlights: ['Pulci e zecche', 'Endoparassiti', 'Personalizzato'],
+    image: asset('images/prevention/parassiti.jpg'),
   },
   {
     id: 'orale',
@@ -400,6 +430,7 @@ export const preventionPaths = [
     description:
       'Attenzione alla salute della bocca con odontostomatologia e consigli di prevenzione dentale lungo tutto l’arco di vita.',
     highlights: ['Salute dentale', 'Prevenzione', 'Odontostomatologia'],
+    image: asset('images/prevention/orale.jpg'),
   },
   {
     id: 'alimentazione',
@@ -407,9 +438,9 @@ export const preventionPaths = [
     description:
       'Supporto nutrizionale con specialista dedicato, per una dieta adeguata e la gestione del peso nelle diverse fasi di vita.',
     highlights: ['Nutrizione', 'Peso forma', 'Consulenza'],
+    image: asset('images/prevention/alimentazione.jpg'),
   },
 ]
-
 export const degenzaPoints = [
   {
     title: 'Due degenze separate',
@@ -463,7 +494,7 @@ export const copy = {
     title: 'Cura veterinaria completa, a misura di cane e gatto',
     lead: 'Medicina interna, diagnostica, chirurgia e degenza in una struttura moderna a Pisano, sull’Alto Vergante.',
     ctaProducts: 'Scopri i servizi',
-    ctaQuote: 'Prenota una visita',
+    ctaQuote: 'Contattaci',
     imageAlt: 'Sala d’attesa della Clinica Veterinaria Alto Vergante a Pisano',
     imageSrc: asset('images/hero.jpg'),
   },
@@ -530,7 +561,7 @@ export const copy = {
     title: 'Serve una visita o un parere?',
     lead: 'Chiamate o scrivete su WhatsApp: vi aiutiamo a fissare un appuntamento o a capire come procedere.',
     mail: 'Scrivi una email',
-    quote: 'Prenota una visita',
+    quote: 'Contattaci',
   },
   contact: {
     kicker: 'Contatti',

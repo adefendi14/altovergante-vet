@@ -34,6 +34,10 @@ export default function Contatti() {
               {company.email}
             </a>
           </div>
+
+          <div className="mt-8 overflow-hidden rounded-xl border border-ink/8">
+            <MapEmbed title={content.mapTitle} src={company.mapEmbed} />
+          </div>
         </div>
 
         <aside className="rounded-2xl bg-cream p-6 md:p-8">
@@ -91,9 +95,6 @@ export default function Contatti() {
             <p className="mt-2 text-sm leading-relaxed text-ink/70">{content.urgencyText}</p>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-xl border border-ink/8">
-            <MapEmbed title={content.mapTitle} src={company.mapEmbed} />
-          </div>
         </aside>
       </div>
     </section>

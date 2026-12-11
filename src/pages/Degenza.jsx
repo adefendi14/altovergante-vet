@@ -1,20 +1,43 @@
 import { Link } from 'react-router-dom'
-import Placeholder from '../components/Placeholder'
+import ImageSlider from '../components/ImageSlider'
 import SectionHeader from '../components/SectionHeader'
+import WallpaperSection from '../components/WallpaperSection'
 import { asset } from '../lib/assets'
 import { copy, degenzaPoints } from '../data'
 
 const degenzaAreas = [
   {
     title: 'Degenza cani',
-    description: 'Spazio dedicato ai cani, con box e accesso diretto al giardino.',
-    src: asset('images/gallery/degenza.jpg'),
+    kicker: 'Cani',
+    description:
+      'Locale dedicato alla degenza cani, con gabbie su misura per ogni taglia e accesso diretto al giardino.',
+    details: [
+      'Gabbie su misura per cani di ogni taglia',
+      'Grande vasca di lavaggio in acciaio inox',
+      'Accesso diretto al giardino dalle porte-finestre',
+    ],
+    images: [
+      asset('images/services/degenza-cani/01-gabbie.jpg'),
+      asset('images/services/degenza-cani/02-vasca.jpg'),
+      asset('images/services/degenza-cani/03-ingresso.jpg'),
+    ],
     alt: 'Degenza cani della clinica',
   },
   {
     title: 'Degenza gatti',
-    description: 'Area separata per i gatti, pensata per comfort e tranquillità.',
-    src: asset('images/gallery/degenza-gatti.jpg'),
+    kicker: 'Gatti',
+    description:
+      'Area separata e dedicata ai gatti, pensata per comfort, igiene e un ambiente più sereno durante il ricovero.',
+    details: [
+      'Gabbie dedicate, separate dalla degenza cani',
+      'Spazio raccolto per ridurre lo stress',
+      'Vasca inox per lavaggi medicati quando serve',
+    ],
+    images: [
+      asset('images/services/degenza-gatti/01-gabbie.jpg'),
+      asset('images/services/degenza-gatti/02-vasca.jpg'),
+      asset('images/services/degenza-gatti/03-ingresso.jpg'),
+    ],
     alt: 'Degenza gatti della clinica',
   },
 ]
@@ -24,33 +47,41 @@ export default function Degenza() {
 
   return (
     <>
-      <section className="bg-cream">
+      <WallpaperSection>
         <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
           <SectionHeader kicker={content.kicker} title={content.title} lead={content.lead} />
         </div>
-      </section>
+      </WallpaperSection>
 
       <section className="bg-sand/70">
-        <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-20">
-          <div className="grid gap-8 md:grid-cols-2">
-            {degenzaAreas.map((area) => (
-              <figure key={area.title}>
-                <Placeholder
-                  label={area.alt}
-                  src={area.src}
-                  alt={area.alt}
-                  ratio="4 / 3"
-                  className="group"
-                />
-                <figcaption className="mt-3">
-                  <p className="text-sm font-semibold text-ink">{area.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink/60">{area.description}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+        <div className="mx-auto max-w-6xl space-y-16 px-5 py-12 md:space-y-24 md:px-8 md:py-20">
+          {degenzaAreas.map((area, index) => (
+            <article
+              key={area.title}
+              className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-14 ${
+                index % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''
+              }`}
+            >
+              <ImageSlider images={area.images} alt={area.alt} ratio="4 / 3" />
+              <div>
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-terracotta">
+                  {area.kicker}
+                </p>
+                <h2 className="mt-2 text-3xl font-semibold text-ink md:text-4xl">{area.title}</h2>
+                <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/75">{area.description}</p>
+                <ul className="mt-6 space-y-3">
+                  {area.details.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink/70">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
 
-          <div className="mx-auto mt-12 max-w-3xl">
+          <div className="mx-auto max-w-3xl border-t border-ink/10 pt-12">
             <p className="text-[1.05rem] leading-relaxed text-ink/75">
               Nella clinica abbiamo due degenze, una per cani e una per gatti. In entrambe c’è una
               vasca in acciaio inox dove possiamo lavare comodamente i nostri amici in caso di
@@ -61,10 +92,6 @@ export default function Degenza() {
               Essendo una clinica diurna ci occupiamo prevalentemente di day hospital. Nel caso di
               chirurgie complesse ed urgenti da effettuare nel pomeriggio siamo in grado di fermarci
               la notte per seguire al meglio il paziente che lo necessita.
-            </p>
-            <p className="mt-4 leading-relaxed text-ink/70">
-              In entrambe le degenze le porte-finestre consentono agli animali ricoverati di accedere
-              direttamente al giardino: un’esigenza particolarmente importante per i cani ospitati.
             </p>
           </div>
         </div>

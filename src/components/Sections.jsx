@@ -12,13 +12,14 @@ import {
 } from '../data'
 import Placeholder from './Placeholder'
 import SectionHeader from './SectionHeader'
+import WallpaperSection from './WallpaperSection'
 
 export function AboutPreview() {
   const content = copy.homeAbout
   const about = copy.about
 
   return (
-    <section className="bg-sand/70">
+    <WallpaperSection>
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-2 lg:gap-16">
         <Placeholder
           label={about.imageAlt}
@@ -52,7 +53,7 @@ export function AboutPreview() {
           </Link>
         </div>
       </div>
-    </section>
+    </WallpaperSection>
   )
 }
 
@@ -187,14 +188,27 @@ export function PreventionPreview() {
   const content = copy.prevention
 
   return (
-    <section className="bg-sand/70">
+    <WallpaperSection>
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <SectionHeader kicker={content.kicker} title={content.title} lead={content.lead} align="center" />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {preventionPaths.slice(0, 3).map((path) => (
-            <article key={path.id} className="rounded-2xl border border-ink/8 bg-cream px-6 py-6">
-              <h3 className="text-xl font-semibold text-ink">{path.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/65">{path.description}</p>
+            <article
+              key={path.id}
+              className="overflow-hidden rounded-2xl border border-ink/8 bg-cream/90 backdrop-blur-[1px]"
+            >
+              <Placeholder
+                label={path.title}
+                src={path.image}
+                alt={path.title}
+                ratio="16 / 10"
+                rounded="rounded-none"
+                className="group"
+              />
+              <div className="px-6 py-6">
+                <h3 className="text-xl font-semibold text-ink">{path.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">{path.description}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -207,7 +221,7 @@ export function PreventionPreview() {
           </Link>
         </div>
       </div>
-    </section>
+    </WallpaperSection>
   )
 }
 

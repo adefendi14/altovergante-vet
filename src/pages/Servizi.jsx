@@ -1,19 +1,27 @@
 import { Link } from 'react-router-dom'
+import ImageSlider from '../components/ImageSlider'
 import Placeholder from '../components/Placeholder'
 import SectionHeader from '../components/SectionHeader'
+import WallpaperSection from '../components/WallpaperSection'
 import { copy, services } from '../data'
 
 export default function Servizi() {
   const content = copy.services
 
   return (
-    <section className="bg-cream">
-      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <SectionHeader kicker={content.kicker} title={content.title} lead={content.lead} align="center" />
+    <>
+      <WallpaperSection>
+        <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+          <SectionHeader kicker={content.kicker} title={content.title} lead={content.lead} align="center" />
+        </div>
+      </WallpaperSection>
 
-        <div className="mt-16 space-y-16 md:space-y-20">
+      <section className="bg-cream">
+        <div className="mx-auto max-w-6xl space-y-16 px-5 py-12 md:space-y-20 md:px-8 md:py-20">
           {services.map((service, index) => {
             const imageLeft = index % 2 === 0
+            const slides = service.images?.length ? service.images : service.image ? [service.image] : []
+            const ratio = service.imageRatio || '4 / 3'
 
             return (
               <article
@@ -22,13 +30,17 @@ export default function Servizi() {
                 className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
               >
                 <div className={imageLeft ? 'lg:order-1' : 'lg:order-2'}>
-                  <Placeholder
-                    label={service.title}
-                    src={service.image}
-                    alt={service.title}
-                    ratio="4 / 3"
-                    className="group"
-                  />
+                  {slides.length > 1 ? (
+                    <ImageSlider images={slides} alt={service.title} ratio={ratio} />
+                  ) : (
+                    <Placeholder
+                      label={service.title}
+                      src={slides[0]}
+                      alt={service.title}
+                      ratio={ratio}
+                      className="group"
+                    />
+                  )}
                 </div>
 
                 <div className={imageLeft ? 'lg:order-2' : 'lg:order-1'}>
@@ -57,7 +69,7 @@ export default function Servizi() {
             )
           })}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

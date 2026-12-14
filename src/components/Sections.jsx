@@ -19,8 +19,8 @@ export function AboutPreview() {
   const about = copy.about
 
   return (
-    <WallpaperSection>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-2 lg:gap-16">
+    <section className="bg-sand/70">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-20 text-left md:px-8 md:py-28 lg:grid-cols-2 lg:gap-16">
         <Placeholder
           label={about.imageAlt}
           src={about.imageSrc}
@@ -28,14 +28,14 @@ export function AboutPreview() {
           ratio="4 / 3"
           className="group"
         />
-        <div>
-          <SectionHeader kicker={content.kicker} title={content.title} />
+        <div className="text-left">
+          <SectionHeader kicker={content.kicker} title={content.title} align="left" />
           {about.paragraphs.slice(0, 2).map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="mt-4 leading-relaxed text-ink/70 first:mt-6">
+            <p key={paragraph.slice(0, 24)} className="mt-4 text-left leading-relaxed text-ink/70 first:mt-6">
               {paragraph}
             </p>
           ))}
-          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-8">
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-8 text-left">
             {companyStats.map((stat) => (
               <div key={stat.label}>
                 <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink/45">
@@ -53,7 +53,7 @@ export function AboutPreview() {
           </Link>
         </div>
       </div>
-    </WallpaperSection>
+    </section>
   )
 }
 
@@ -92,7 +92,7 @@ export function ServicesPreview() {
   const content = copy.services
 
   return (
-    <section className="bg-sand/80">
+    <WallpaperSection tone="sand">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <SectionHeader kicker={content.kicker} title={content.title} lead={content.lead} align="center" />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -122,7 +122,7 @@ export function ServicesPreview() {
           </Link>
         </div>
       </div>
-    </section>
+    </WallpaperSection>
   )
 }
 
@@ -260,16 +260,16 @@ export function CtaBanner() {
   const waHref = `https://wa.me/${company.phone.replace(/\D/g, '')}`
 
   return (
-    <section className="bg-bordeaux text-cream">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-14 md:flex-row md:items-center md:px-8">
-        <div>
+    <section className="overflow-x-hidden bg-bordeaux text-cream">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10 md:px-8">
+        <div className="min-w-0 flex-1">
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{content.title}</h2>
           <p className="mt-3 max-w-xl text-cream/65">{content.lead}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex w-full flex-wrap gap-3 lg:w-auto lg:justify-end">
           <a
             href={phoneHref}
-            className="inline-flex shrink-0 items-center justify-center rounded-full border border-cream/25 px-6 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-cream"
+            className="inline-flex items-center justify-center rounded-full border border-cream/25 px-5 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-cream sm:px-6 sm:py-3.5"
           >
             {company.phone}
           </a>
@@ -277,7 +277,7 @@ export function CtaBanner() {
             href={waHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-full border border-cream/25 px-6 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-cream"
+            className="inline-flex items-center justify-center rounded-full border border-cream/25 px-5 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-cream sm:px-6 sm:py-3.5"
           >
             WhatsApp
           </a>

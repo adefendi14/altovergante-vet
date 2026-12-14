@@ -36,9 +36,7 @@ export default function Home() {
       <ScrollReveal delay={80}>
         <HoursPreview />
       </ScrollReveal>
-      <ScrollReveal delay={80}>
-        <CtaBanner />
-      </ScrollReveal>
+      <CtaBanner />
     </>
   )
 }

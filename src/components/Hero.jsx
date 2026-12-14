@@ -114,7 +114,7 @@ export default function Hero() {
       </div>
 
       <div
-        className="relative z-10 flex h-full flex-col justify-end px-4 pb-8 pt-12 sm:px-5 sm:pb-10 sm:pt-16 md:px-8 md:pb-12"
+        className="relative z-10 flex h-full flex-col justify-center px-4 py-8 sm:px-5 sm:py-10 md:px-8 md:py-12"
         style={{ opacity: contentOpacity }}
       >
         <div className="mx-auto w-full max-w-6xl">

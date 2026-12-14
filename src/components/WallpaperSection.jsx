@@ -9,7 +9,7 @@ export default function WallpaperSection({ children, className = '', tone = 'cre
     <section className={`relative overflow-hidden ${base} ${className}`}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.2]"
+        className="pointer-events-none absolute inset-0 opacity-[0.55]"
         style={{
           backgroundImage: `url(${pattern})`,
           backgroundSize: '780px auto',

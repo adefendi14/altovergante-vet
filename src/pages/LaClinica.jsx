@@ -42,44 +42,46 @@ export default function LaClinica() {
 
   return (
     <>
-      <WallpaperSection>
+            <section className="bg-sand/70">
         <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
-          <SectionHeader kicker={content.kicker} title={content.title} />
-        </div>
-      </WallpaperSection>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            <div className="flex flex-col gap-4">
+              <SectionHeader kicker={content.kicker} title={content.title} />
+              <Placeholder
+                label={content.imageAlt}
+                src={content.imageSrc}
+                alt={content.imageAlt}
+                ratio="auto"
+                className="group min-h-[16rem] flex-1"
+              />
+            </div>
 
-      <section className="bg-sand/70">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:px-8 md:py-20 lg:grid-cols-2 lg:gap-16">
-          <Placeholder
-            label={content.imageAlt}
-            src={content.imageSrc}
-            alt={content.imageAlt}
-            ratio="4 / 3"
-            className="group"
-          />
-          <div>
-            {content.paragraphs.map((paragraph, index) => (
-              <p
-                key={paragraph.slice(0, 24)}
-                className={`leading-relaxed ${index === 0 ? 'text-[1.05rem] text-ink/75' : 'mt-4 text-ink/70'}`}
-              >
-                {paragraph}
-              </p>
-            ))}
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-8">
-              {companyStats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink/45">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1 text-2xl font-semibold text-ink">{stat.value}</dd>
-                </div>
+            <div className="flex flex-col justify-center">
+              {content.paragraphs.map((paragraph, index) => (
+                <p
+                  key={paragraph.slice(0, 24)}
+                  className={`leading-relaxed ${index === 0 ? 'text-[1.05rem] text-ink/75' : 'mt-4 text-ink/70'}`}
+                >
+                  {paragraph}
+                </p>
               ))}
-            </dl>
+              <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-ink/10 pt-6">
+                {companyStats.map((stat) => (
+                  <div key={stat.label}>
+                    <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink/45">
+                      {stat.label}
+                    </dt>
+                    <dd className="mt-1 text-2xl font-semibold text-ink">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-12 md:grid-cols-3 md:px-8 md:pb-20">
+      <section className="bg-sand/70">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-3 md:px-8 md:py-20">
           {aboutGallery.map((photo, index) => (
             <figure key={photo.caption}>
               {photo.src ? (
@@ -127,12 +129,12 @@ export default function LaClinica() {
         </div>
       </section>
 
-      <section className="bg-sand/70">
+      <WallpaperSection tone="sand">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
           <SectionHeader kicker={copy.values.kicker} title={copy.values.title} />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {companyValues.map((item) => (
-              <article key={item.name} className="rounded-2xl border border-ink/8 bg-cream px-5 py-6">
+              <article key={item.name} className="rounded-2xl border border-ink/8 bg-cream/90 px-5 py-6">
                 <h3 className="text-lg font-semibold text-ink">{item.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/65">{item.description}</p>
               </article>
@@ -147,13 +149,13 @@ export default function LaClinica() {
             </Link>
             <Link
               to="/degenza"
-              className="inline-flex items-center justify-center rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-terracotta"
+              className="inline-flex items-center justify-center rounded-full border border-ink/15 bg-cream/80 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-terracotta"
             >
               {copy.degenza.viewAll}
             </Link>
           </div>
         </div>
-      </section>
+      </WallpaperSection>
 
       <GalleryLightbox
         items={aboutGallery}

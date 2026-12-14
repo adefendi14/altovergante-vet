@@ -6,11 +6,13 @@ export default function Placeholder({
   className = '',
   rounded = 'rounded-2xl',
 }) {
+  const ratioStyle = ratio && ratio !== 'auto' ? { aspectRatio: ratio } : undefined
+
   if (src) {
     return (
       <div
         className={`relative overflow-hidden bg-sand ${rounded} ${className}`}
-        style={{ aspectRatio: ratio }}
+        style={ratioStyle}
       >
         <img
           src={src}
@@ -24,7 +26,7 @@ export default function Placeholder({
   return (
     <div
       className={`relative overflow-hidden border border-ink/10 bg-sand ${rounded} ${className}`}
-      style={{ aspectRatio: ratio }}
+      style={ratioStyle}
       role="img"
       aria-label={label}
     >

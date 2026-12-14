@@ -168,12 +168,12 @@ export function StrengthsSection() {
   const content = copy.strengths
 
   return (
-    <section className="bg-cream">
+    <section className="bg-sand/80">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <SectionHeader kicker={content.kicker} title={content.title} align="center" />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {strengths.map((item) => (
-            <article key={item.id} className="rounded-2xl border border-ink/8 bg-sand px-5 py-6">
+            <article key={item.id} className="rounded-2xl border border-ink/8 bg-cream px-5 py-6">
               <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/65">{item.description}</p>
             </article>

@@ -57,14 +57,13 @@ export default function LaClinica() {
             </div>
 
             <div className="flex flex-col justify-center">
-              {content.paragraphs.map((paragraph, index) => (
-                <p
-                  key={paragraph.slice(0, 24)}
-                  className={`leading-relaxed ${index === 0 ? 'text-[1.05rem] text-ink/75' : 'mt-4 text-ink/70'}`}
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <p className="text-[1.05rem] leading-relaxed text-ink/75">{content.p1}</p>
+              <p className="mt-4 leading-relaxed text-ink/70">
+                {content.p2Before}
+                <strong className="font-semibold text-ink">{content.p2Strong}</strong>
+                {content.p2After}
+              </p>
+              <p className="mt-4 leading-relaxed text-ink/70">{content.p3}</p>
               <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-ink/10 pt-6">
                 {companyStats.map((stat) => (
                   <div key={stat.label}>

@@ -457,7 +457,7 @@ export const copy = {
   hero: {
     kicker: 'Pisano · Clinica veterinaria',
     title: 'Cura veterinaria in uno spazio pensato per i vostri animali',
-    lead: 'Medicina interna, diagnostica, chirurgia e degenza in una struttura moderna a Pisano, sull’Alto Vergante.',
+    lead: 'Dopo 13 anni di ambulatorio, oggi siamo una clinica con locali dedicati, giardino, diagnostica aggiornata e un rapporto di famiglia con chi ci sceglie.',
     ctaProducts: 'Scopri i servizi',
     ctaQuote: 'Contattaci',
     imageAlt: 'Sala d’attesa della Clinica Veterinaria Alto Vergante a Pisano',
@@ -466,11 +466,12 @@ export const copy = {
   about: {
     kicker: 'La Clinica',
     title: 'Un po’ di storia',
-    paragraphs: [
-      'Il mio percorso a Nebbiuno è iniziato nel 2013, quando a 27 anni ho aperto un piccolo ambulatorio. Con tanta passione e disponibilità, nel tempo, l’ambulatorio è cresciuto con nuovi medici veterinari e collaboratori e lo staff si è ulteriormente ampliato con assistenti e tecnici veterinari. Anche le attrezzature sono cambiate e aumentate, per poter essere sempre all’avanguardia.',
-      'Nel tempo sempre più persone si sono affidate a noi per le cure dei propri animali, e per questo motivo, ho scelto di creare un ambiente spazioso e organizzato per poter dare ai nostri pazienti la miglior esperienza possibile; sappiamo infatti che per l’animale la visita veterinaria è un evento delicato e stressante e desideriamo accompagnarli in questo momento cercando di dargli lo spazio e il tempo di cui hanno bisogno.',
-      'Ovviamente tutto questo è stato possibile grazie alle persone che hanno riposto la propria fiducia in noi: a loro va il nostro più sentito ringraziamento.',
-    ],
+    p1: 'La Clinica nasce per accogliere al meglio i nostri amici a 4 zampe. Dopo 13 anni di ambulatorio il numero di persone che ci ha affidato le cure dei loro animali è cresciuto: servivano spazi più ampi e locali dedicati a ogni funzione.',
+    p2Before: 'La struttura è stata realizzata dall’esperienza personale unita alla professionalità di un architetto specializzato in cliniche veterinarie. Il concetto chiave è l’',
+    p2Strong: 'armonia',
+    p2After:
+      ': dal giardino che circonda la clinica ai colori verde salvia per i gatti e sabbia per i cani.',
+    p3: 'Direzione sanitaria del Dott. Luca Giometti. Professionalità e rapporto di famiglia, con macchinari di ultima generazione e due ventilazioni meccaniche controllate per il ricambio dell’aria.',
     statsNote: '',
     imageAlt: 'Sala visita della Clinica Veterinaria Alto Vergante',
     imageSrc: asset('images/clinic.jpg'),

@@ -30,11 +30,12 @@ export function AboutPreview() {
         />
         <div className="text-left">
           <SectionHeader kicker={content.kicker} title={content.title} align="left" />
-          {about.paragraphs.slice(0, 2).map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="mt-4 text-left leading-relaxed text-ink/70 first:mt-6">
-              {paragraph}
-            </p>
-          ))}
+          <p className="mt-6 text-left leading-relaxed text-ink/70">{about.p1}</p>
+          <p className="mt-4 text-left leading-relaxed text-ink/70">
+            {about.p2Before}
+            <strong className="font-semibold text-ink">{about.p2Strong}</strong>
+            {about.p2After}
+          </p>
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-8 text-left">
             {companyStats.map((stat) => (
               <div key={stat.label}>

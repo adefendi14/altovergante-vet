@@ -147,12 +147,6 @@ export default function LaClinica() {
             >
               {copy.cta.quote}
             </Link>
-            <Link
-              to="/degenza"
-              className="inline-flex items-center justify-center rounded-full border border-ink/15 bg-cream/80 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-terracotta"
-            >
-              {copy.degenza.viewAll}
-            </Link>
           </div>
         </div>
       </WallpaperSection>

@@ -11,4 +11,4 @@ npm run dev
 
 Apri `http://127.0.0.1:5177/altovergante-vet/`.
 
-Pagine: Home, La Clinica, Staff, Servizi, Degenza, Prevenzione, Contatti.
+Pagine: Home, La Clinica, Staff, Servizi, Prevenzione, Contatti.

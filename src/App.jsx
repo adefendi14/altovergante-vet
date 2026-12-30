@@ -1,9 +1,8 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
 import Contatti from './pages/Contatti'
-import Degenza from './pages/Degenza'
 import Home from './pages/Home'
 import LaClinica from './pages/LaClinica'
 import LegalPage from './pages/Legal'
@@ -29,7 +28,7 @@ export default function App() {
           <Route path="/ambulatorio" element={<LaClinica />} />
           <Route path="/servizi" element={<Servizi />} />
           <Route path="/staff" element={<Staff />} />
-          <Route path="/degenza" element={<Degenza />} />
+          <Route path="/degenza" element={<Navigate to="/servizi" replace />} />
           <Route path="/prevenzione" element={<Prevenzione />} />
           <Route path="/contatti" element={<Contatti />} />
           <Route path="/privacy" element={<LegalPage doc="privacy" />} />

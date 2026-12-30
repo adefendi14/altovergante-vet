@@ -87,14 +87,6 @@ export default function Contatti() {
               </div>
             ))}
           </div>
-
-          <div className="mt-8 rounded-xl border border-gold/35 bg-sand/80 px-4 py-4">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink/45">
-              {content.urgencyTitle}
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink/70">{content.urgencyText}</p>
-          </div>
-
         </aside>
       </div>
     </section>

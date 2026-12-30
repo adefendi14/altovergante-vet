@@ -25,7 +25,6 @@ export const navLinks = [
   { href: '/la-clinica', label: 'La Clinica' },
   { href: '/staff', label: 'Staff' },
   { href: '/servizi', label: 'Servizi' },
-  { href: '/degenza', label: 'Degenza' },
   { href: '/prevenzione', label: 'Prevenzione' },
   { href: '/contatti', label: 'Contatti' },
 ]
@@ -425,46 +424,12 @@ export const preventionPaths = [
     image: asset('images/prevention/parassiti.jpg'),
   },
   {
-    id: 'orale',
-    title: 'Igiene orale',
-    description:
-      'Attenzione alla salute della bocca con odontostomatologia e consigli di prevenzione dentale lungo tutto l’arco di vita.',
-    highlights: ['Salute dentale', 'Prevenzione', 'Odontostomatologia'],
-    image: asset('images/prevention/orale.jpg'),
-  },
-  {
     id: 'alimentazione',
     title: 'Alimentazione e peso',
     description:
       'Supporto nutrizionale con specialista dedicato, per una dieta adeguata e la gestione del peso nelle diverse fasi di vita.',
     highlights: ['Nutrizione', 'Peso forma', 'Consulenza'],
     image: asset('images/prevention/alimentazione.jpg'),
-  },
-]
-export const degenzaPoints = [
-  {
-    title: 'Due degenze separate',
-    description: 'Una per i cani e una per i gatti, per garantire comfort, igiene e un ambiente più sereno.',
-  },
-  {
-    title: 'Vasca in acciaio inox',
-    description:
-      'In entrambe le degenze è presente una vasca inox per lavaggi medicati prima delle chirurgie o per mantenere i pazienti puliti durante il ricovero.',
-  },
-  {
-    title: 'Day hospital',
-    description:
-      'Siamo una clinica diurna e ci occupiamo prevalentemente di day hospital, con assistenza dedicata durante l’orario di apertura.',
-  },
-  {
-    title: 'Assistenza notturna quando serve',
-    description:
-      'Per chirurgie complesse o urgenze da effettuare nel pomeriggio possiamo fermarci la notte e seguire al meglio il paziente che lo necessita.',
-  },
-  {
-    title: 'Accesso diretto al giardino',
-    description:
-      'Le porte-finestre delle degenze consentono agli animali ricoverati di accedere al giardino: un’esigenza particolarmente importante per i cani.',
   },
 ]
 
@@ -483,7 +448,7 @@ export const companyValues = [
   },
   {
     name: 'Trasparenza',
-    description: 'Disponibili al telefono per seguire i pazienti e indicare dove recarsi in caso di urgenza.',
+    description: 'Disponibili al telefono per seguire i pazienti in cura.',
   },
 ]
 
@@ -491,7 +456,7 @@ export const companyValues = [
 export const copy = {
   hero: {
     kicker: 'Pisano · Clinica veterinaria',
-    title: 'Cura veterinaria completa, a misura di cane e gatto',
+    title: 'Cura veterinaria in uno spazio pensato per i vostri animali',
     lead: 'Medicina interna, diagnostica, chirurgia e degenza in una struttura moderna a Pisano, sull’Alto Vergante.',
     ctaProducts: 'Scopri i servizi',
     ctaQuote: 'Contattaci',
@@ -546,12 +511,6 @@ export const copy = {
     lead: 'Seguiamo le linee guida internazionali WSAVA e costruiamo insieme a voi i percorsi più adatti a ogni fase di vita.',
     viewAll: 'Scopri i percorsi',
   },
-  degenza: {
-    kicker: 'Degenza',
-    title: 'Degenza e terapia intensiva',
-    lead: 'Due degenze separate, day hospital e assistenza dedicata quando il paziente lo richiede.',
-    viewAll: 'Scopri la degenza',
-  },
   hours: {
     kicker: 'Orari',
     title: 'Orari',
@@ -569,9 +528,6 @@ export const copy = {
     lead: 'Chiamate, scrivete su WhatsApp o via email. Referente: Dott. Luca Giometti.',
     address: 'Sede',
     phones: 'Cellulare / WhatsApp',
-    urgencyTitle: 'Urgenze',
-    urgencyText:
-      'Siamo disponibili telefonicamente per seguire i pazienti in cura e indicare la struttura più idonea in caso di urgenza. Non siamo una struttura con reperibilità H24 né pronto soccorso.',
     mapTitle: 'Clinica Veterinaria Alto Vergante — Via Circonvallazione 28, Pisano',
     mapLoad: 'Carica mappa Google',
     mapPrivacy:
@@ -579,7 +535,7 @@ export const copy = {
   },
   footer: {
     blurb:
-      'Clinica veterinaria a Pisano, sull’Alto Vergante. Visite, diagnostica, chirurgia, degenza e percorsi di prevenzione.',
+      'Clinica veterinaria a Pisano (NO), sull’Alto Vergante. Visite, diagnostica, chirurgia, degenza e percorsi di prevenzione.',
     legal: 'Informazioni',
     privacy: 'Privacy',
     cookie: 'Cookie policy',
